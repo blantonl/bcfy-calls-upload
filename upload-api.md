@@ -68,7 +68,7 @@ Trunk Recorder and Trunk Recorder Pro. The call's Trunk Recorder JSON goes as a 
 | Field | Meaning |
 |---|---|
 | `metadata` | The call's Trunk Recorder JSON, as a file part ([example](examples/trunk-recorder-trunked.json)) |
-| `callDuration` | Conventional nodes only: the call's length, seconds |
+| `callDuration` | The call's audio length, seconds. Required on conventional nodes. On trunked nodes, optional: under 0.2 s the call is skipped (`SKIPPED-CALL-TOO-SHORT`) |
 
 From the JSON, Broadcastify reads:
 
@@ -138,6 +138,7 @@ most answers come with `200`, a few with `403` or `500`.
 | `0 <url>` | Accepted | Upload the audio to `<url>` now ([below](#uploading-the-audio)) |
 | `1 SKIPPED---ALREADY-RECEIVED-THIS-CALL` | Broadcastify already has this call, from this node or another one hearing the same system | Nothing: don't upload. Not an error |
 | `1 Skip-Unit-To-Unit-CT3`, `1 Skip-Unit-To-Unit-CT4` | A unit-to-unit (private) call (P25 or EDACS talkgroup above 65535): not taken | Nothing. Better: don't send them |
+| `1 SKIPPED-CALL-TOO-SHORT` | A trunked call with less than 0.2 s of audio (`callDuration`): a fragment, not taken | Nothing. Better: don't send them |
 | `1 REJECTED-CALL-SKEW-TOO-LONG-…` | Outside the time window ([Timing](#timing)) | Check the clock and how soon calls are sent. Don't retry the call |
 | `1 REJECTED-INVALID-CALL-TIMESTAMP` | The call's start, end or length is missing or isn't a number | Fix the request |
 | `1 No-Freq-Table-Entry-For-Upload`, `1 No-Tg-Table-Entry-For-Upload` | The slot isn't on the node | Check the slot numbers against the node's page |
