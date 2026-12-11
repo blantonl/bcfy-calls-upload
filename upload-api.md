@@ -76,6 +76,7 @@ From the JSON, Broadcastify reads:
 |---|---|
 | `freq` | Frequency, Hz |
 | `start_time`, `stop_time` | Unix seconds. On a conventional node the start is `stop_time − callDuration` |
+| `stop_time_ms` | Optional: the end, Unix ms. When it is within 1 s of `stop_time`, the time window ([Timing](#timing)) and node selection are measured from it, not the whole-second `stop_time` |
 | `talkgroup` | Trunked: the talkgroup, decimal. Conventional: the **slot** |
 | `patched_talkgroups` | Optional: the talkgroups of a patch ([Patches](#patches)) |
 | `srcList` | Required, may be empty: the transmissions; the first one's `src` is the call's source radio |
